@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(333%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(3%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3EB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#7b1452">
+<meta name="description" content="Bones and Muscles Quiz | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/bones-and-muscles-quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bones and Muscles Quiz">
+<meta property="og:title" content="Bones and Muscles Quiz">
+<meta property="og:description" content="Bones and Muscles Quiz | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/bones-and-muscles-quiz/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fbones-and-muscles-quiz%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Bones and Muscles Quiz">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bones and Muscles Quiz">
+<meta name="twitter:description" content="Bones and Muscles Quiz | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fbones-and-muscles-quiz%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Bones and Muscles Quiz">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bones and Muscles Quiz</title>
+<style>
+  :root {
+    --bg-main: #0a0a0c;
+    --bg-card: #141419;
+    --bg-input: #1e1e26;
+    --border-color: #2d2d3a;
+    --accent: #00e5ff;
+    --accent-hover: #00b8d4;
+    --text-primary: #f3f4f6;
+    --text-muted: #9ca3af;
+    --success: #10b981;
+    --success-bg: rgba(16, 185, 129, 0.12);
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.12);
+    --warning: #f59e0b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 850px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+
+  header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .status-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .pill {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .pill span {
+    color: var(--accent);
+  }
+
+  .section-title {
+    margin: 32px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border-color);
+    font-size: 1.25rem;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .section-title span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: normal;
+  }
+
+  .q-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    transition: border-color 0.25s ease;
+  }
+
+  .q-card.unanswered-highlight {
+    border-color: var(--warning);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .q-marks {
+    background: var(--bg-input);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+    border: 1px solid var(--border-color);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .option-label:hover {
+    border-color: var(--accent);
+    background: #252530;
+  }
+
+  .option-label input[type="radio"] {
+    accent-color: var(--accent);
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+  }
+
+  input[type="text"], textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+
+  textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    display: none;
+  }
+
+  .feedback.correct {
+    display: block;
+    background: var(--success-bg);
+    border-left: 4px solid var(--success);
+    color: #a7f3d0;
+  }
+
+  .feedback.incorrect {
+    display: block;
+    background: var(--danger-bg);
+    border-left: 4px solid var(--danger);
+    color: #fecaca;
+  }
+
+  .feedback.partial {
+    display: block;
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid var(--warning);
+    color: #fde68a;
+  }
+
+  .actions {
+    margin: 30px 0 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .btn {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  .btn:disabled {
+    background: #2d2d3a;
+    color: #6b7280;
+    cursor: not-allowed;
+  }
+
+  .btn-reset {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    display: none;
+  }
+
+  .btn-reset:hover {
+    border-color: var(--accent);
+    background: var(--bg-input);
+  }
+
+  #validation-msg {
+    color: var(--warning);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  #result-summary {
+    display: none;
+    background: var(--bg-card);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+
+  #result-summary h2 {
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .score-big {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin: 12px 0;
+  }
+
+  .grade-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div>
+      <h1>Bones and Muscles Quiz</h1>
+      <p>Answer all 18 questions to unlock the Submit button.</p>
+    </div>
+    <div class="status-box">
+      <div class="pill">Attempted: <span id="attempted-count">0</span> / 18</div>
+      <div class="pill">Total Marks: <span>21</span></div>
+    </div>
+  </header>
+
+  <div id="result-summary">
+    <h2>Quiz Results</h2>
+    <div class="score-big" id="final-score">0 / 21</div>
+    <div class="grade-badge" id="grade-text">Grade</div>
+    <p id="summary-remark" style="color: var(--text-muted); margin-top: 6px;"></p>
+  </div>
+
+  <form id="quiz-form" novalidate>
+    <!-- SECTION A: MCQs -->
+    <div class="section-title">
+      Section A: Multiple Choice Questions
+      <span>10 Questions &times; 1 Mark = 10 Marks</span>
+    </div>
+    <div id="mcq-container"></div>
+
+    <!-- SECTION B: FILL IN THE BLANKS -->
+    <div class="section-title">
+      Section B: Fill in the Blanks
+      <span>5 Questions &times; 1 Mark = 5 Marks</span>
+    </div>
+    <div id="fib-container"></div>
+
+    <!-- SECTION C: SHORT ANSWER QUESTIONS -->
+    <div class="section-title">
+      Section C: Short Answer Questions
+      <span>3 Questions &times; 2 Marks = 6 Marks</span>
+    </div>
+    <div id="saq-container"></div>
+
+    <div class="actions">
+      <div id="validation-msg">Please attempt all 18 questions before submitting.</div>
+      <button type="submit" id="submit-btn" class="btn" disabled>Submit Quiz</button>
+      <button type="button" id="reset-btn" class="btn btn-reset">Retake Quiz</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const mcqs = [
+    {
+      id: "mcq1",
+      q: "1. How many bones are there in an adult human body?",
+      options: ["106", "206", "306", "600"],
+      answer: 1,
+      explanation: "There are 206 bones in our body."
+    },
+    {
+      id: "mcq2",
+      q: "2. How many muscles are present in our body?",
+      options: ["206", "Less than 100", "More than 600", "Exactly 300"],
+      answer: 2,
+      explanation: "Our body has more than 600 muscles."
+    },
+    {
+      id: "mcq3",
+      q: "3. What is the framework of bones in our body called?",
+      options: ["Joint", "Muscles", "Skeleton", "Posture"],
+      answer: 2,
+      explanation: "Our body has a framework of bones called the skeleton."
+    },
+    {
+      id: "mcq4",
+      q: "4. What covers our bones and muscles from the outside?",
+      options: ["Joints", "Skin", "Skeleton", "Neck"],
+      answer: 1,
+      explanation: "Bones and muscles are covered with skin."
+    },
+    {
+      id: "mcq5",
+      q: "5. Which of the following is the odd one out?",
+      options: ["Knee", "Nose", "Elbow", "Neck"],
+      answer: 1,
+      explanation: "Knee, elbow, and neck are joints where two bones meet; the nose is not a joint."
+    },
+    {
+      id: "mcq6",
+      q: "6. Which of the following is NOT an example of good posture?",
+      options: ["Standing", "Sitting", "Sleeping", "Walking"],
+      answer: 2,
+      explanation: "Posture is the position of our body while sitting, standing, or walking."
+    },
+    {
+      id: "mcq7",
+      q: "7. Which activity does NOT belong to the group of physical exercises?",
+      options: ["Swimming", "Running", "Eating", "Walking"],
+      answer: 2,
+      explanation: "Swimming, running, and walking are exercises; eating is not an exercise."
+    },
+    {
+      id: "mcq8",
+      q: "8. Why is Malem strong and healthy while Awungshi often falls sick?",
+      options: [
+        "Malem watches TV all the time",
+        "Malem swims and eats milk, fruits, and vegetables daily",
+        "Awungshi exercises too much",
+        "Malem sleeps all day"
+      ],
+      answer: 1,
+      explanation: "Malem is fond of swimming and drinks milk and eats fruits and vegetables every day, which keeps his bones and muscles strong."
+    },
+    {
+      id: "mcq9",
+      q: "9. What should we do with our feet while sitting in a good posture?",
+      options: [
+        "Cross them in the air",
+        "Keep them flat on the floor",
+        "Bend them under the chair",
+        "Place them on the table"
+      ],
+      answer: 1,
+      explanation: "While sitting, we should not bend our shoulders, keep our back straight, and keep our feet flat on the floor."
+    },
+    {
+      id: "mcq10",
+      q: "10. What is the main function of the skeleton?",
+      options: [
+        "To digest food",
+        "To give shape, support, and protect soft inner parts",
+        "To cover the skin",
+        "To make us bend our shoulders"
+      ],
+      answer: 1,
+      explanation: "The skeleton gives shape and support to our body, helps us stand erect, and protects soft inner parts."
+    }
+  ];
+
+  const fibs = [
+    {
+      id: "fib1",
+      q: "11. The hard parts of the body are called ____________.",
+      accepted: ["bones", "bone"],
+      displayAnswer: "bones",
+      explanation: "Bones are the hard parts of our body which protect the soft inner parts."
+    },
+    {
+      id: "fib2",
+      q: "12. The ____________ parts below the skin are called muscles.",
+      accepted: ["soft"],
+      displayAnswer: "soft",
+      explanation: "Muscles are the soft parts of our body below the skin."
+    },
+    {
+      id: "fib3",
+      q: "13. Bones and muscles become strong if we ____________ regularly.",
+      accepted: ["exercise"],
+      displayAnswer: "exercise",
+      explanation: "Regular exercise makes our bones and muscles strong and keeps us active."
+    },
+    {
+      id: "fib4",
+      q: "14. Eating healthy food makes bones and muscles ____________.",
+      accepted: ["strong"],
+      displayAnswer: "strong",
+      explanation: "Eating healthy food keeps our bones and muscles strong and makes us healthy."
+    },
+    {
+      id: "fib5",
+      q: "15. We should keep our back ____________ while walking.",
+      accepted: ["straight"],
+      displayAnswer: "straight",
+      explanation: "While walking, we need to hold our head high, walk straight, and swing our hands freely."
+    }
+  ];
+
+  const saqs = [
+    {
+      id: "saq1",
+      q: "16. What is a skeleton?",
+      keywords: [
+        ["framework", "basic shape", "structure"],
+        ["bone", "bones"]
+      ],
+      sampleAnswer: "A skeleton is a framework of bones that gives shape and support to our body, helps us stand erect, and protects the soft inner parts.",
+      explanation: "Key points needed: 'framework' and 'bones' (along with giving shape/support/protection)."
+    },
+    {
+      id: "saq2",
+      q: "17. What are muscles?",
+      keywords: [
+        ["soft"],
+        ["bone", "bones", "skin", "move", "movement", "shape"]
+      ],
+      sampleAnswer: "Muscles are the soft parts of our body below the skin that cover the bones, give shape to the body, and help us move.",
+      explanation: "Key points needed: 'soft parts' below the skin that cover 'bones' and help us 'move'."
+    },
+    {
+      id: "saq3",
+      q: "18. What is posture?",
+      keywords: [
+        ["position"],
+        ["sitting", "standing", "walking", "sit", "stand", "walk"]
+      ],
+      sampleAnswer: "Posture is the position of our body while sitting, standing, or walking. Good posture keeps us healthy and in good shape.",
+      explanation: "Key points needed: 'position' of the body while 'sitting, standing, or walking'."
+    }
+  ];
+
+  const totalQuestions = mcqs.length + fibs.length + saqs.length;
+  let isSubmitted = false;
+
+  function renderQuiz() {
+    const mcqContainer = document.getElementById("mcq-container");
+    mcqs.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.id = `card-${item.id}`;
+      let optionsHTML = item.options
+        .map(
+          (opt, idx) => `
+          <label class="option-label">
+            <input type="radio" name="${item.id}" value="${idx}">
+            <span>${opt}</span>
+          </label>`
+        )
+        .join("");
+
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="q-text">${item.q}</div>
+          <div class="q-marks">1 Mark</div>
+        </div>
+        <div class="options-list">${optionsHTML}</div>
+        <div class="feedback" id="fb-${item.id}"></div>
+      `;
+      mcqContainer.appendChild(card);
+    });
+
+    const fibContainer = document.getElementById("fib-container");
+    fibs.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.id = `card-${item.id}`;
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="q-text">${item.q}</div>
+          <div class="q-marks">1 Mark</div>
+        </div>
+        <input type="text" id="input-${item.id}" placeholder="Type your answer here..." autocomplete="off">
+        <div class="feedback" id="fb-${item.id}"></div>
+      `;
+      fibContainer.appendChild(card);
+    });
+
+    const saqContainer = document.getElementById("saq-container");
+    saqs.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.id = `card-${item.id}`;
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="q-text">${item.q}</div>
+          <div class="q-marks">2 Marks</div>
+        </div>
+        <textarea id="input-${item.id}" placeholder="Write a brief answer in 1–2 sentences..."></textarea>
+        <div class="feedback" id="fb-${item.id}"></div>
+      `;
+      saqContainer.appendChild(card);
+    });
+  }
+
+  function updateAttemptStatus() {
+    if (isSubmitted) return;
+    let attempted = 0;
+
+    mcqs.forEach((item) => {
+      const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+      const card = document.getElementById(`card-${item.id}`);
+      if (checked) {
+        attempted++;
+        card.classList.remove("unanswered-highlight");
+      }
+    });
+
+    fibs.forEach((item) => {
+      const val = document.getElementById(`input-${item.id}`).value.trim();
+      const card = document.getElementById(`card-${item.id}`);
+      if (val.length > 0) {
+        attempted++;
+        card.classList.remove("unanswered-highlight");
+      }
+    });
+
+    saqs.forEach((item) => {
+      const val = document.getElementById(`input-${item.id}`).value.trim();
+      const card = document.getElementById(`card-${item.id}`);
+      if (val.length > 0) {
+        attempted++;
+        card.classList.remove("unanswered-highlight");
+      }
+    });
+
+    document.getElementById("attempted-count").textContent = attempted;
+    const submitBtn = document.getElementById("submit-btn");
+    const valMsg = document.getElementById("validation-msg");
+
+    if (attempted === totalQuestions) {
+      submitBtn.disabled = false;
+      valMsg.textContent = "All questions attempted! Ready to submit.";
+      valMsg.style.color = "#10b981";
+    } else {
+      submitBtn.disabled = true;
+      valMsg.textContent = `Please attempt all ${totalQuestions} questions before submitting (${totalQuestions - attempted} remaining).`;
+      valMsg.style.color = "#f59e0b";
+    }
+  }
+
+  function gradeQuiz(e) {
+    e.preventDefault();
+    if (isSubmitted) return;
+
+    // Double-check all questions are answered
+    let unansweredCards = [];
+    mcqs.forEach((item) => {
+      if (!document.querySelector(`input[name="${item.id}"]:checked`)) {
+        unansweredCards.push(`card-${item.id}`);
+      }
+    });
+    fibs.forEach((item) => {
+      if (!document.getElementById(`input-${item.id}`).value.trim()) {
+        unansweredCards.push(`card-${item.id}`);
+      }
+    });
+    saqs.forEach((item) => {
+      if (!document.getElementById(`input-${item.id}`).value.trim()) {
+        unansweredCards.push(`card-${item.id}`);
+      }
+    });
+
+    if (unansweredCards.length > 0) {
+      unansweredCards.forEach((id) => document.getElementById(id).classList.add("unanswered-highlight"));
+      document.getElementById(unansweredCards[0]).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    isSubmitted = true;
+    let totalScore = 0;
+
+    // Grade MCQs
+    mcqs.forEach((item) => {
+      const selected = document.querySelector(`input[name="${item.id}"]:checked`);
+      const userVal = parseInt(selected.value, 10);
+      const fb = document.getElementById(`fb-${item.id}`);
+
+      if (userVal === item.answer) {
+        totalScore += 1;
+        fb.className = "feedback correct";
+        fb.innerHTML = `<strong>Correct! (+1 Mark)</strong> — ${item.explanation}`;
+      } else {
+        fb.className = "feedback incorrect";
+        fb.innerHTML = `<strong>Incorrect (0 Marks)</strong> — Your answer: <em>${item.options[userVal]}</em>. Correct answer: <strong>${item.options[item.answer]}</strong>. ${item.explanation}`;
+      }
+    });
+
+    // Grade Fill in the Blanks
+    fibs.forEach((item) => {
+      const inputEl = document.getElementById(`input-${item.id}`);
+      const userVal = inputEl.value.trim().toLowerCase().replace(/[.,!?]/g, "");
+      const fb = document.getElementById(`fb-${item.id}`);
+
+      if (item.accepted.includes(userVal)) {
+        totalScore += 1;
+        fb.className = "feedback correct";
+        fb.innerHTML = `<strong>Correct! (+1 Mark)</strong> — ${item.explanation}`;
+      } else {
+        fb.className = "feedback incorrect";
+        fb.innerHTML = `<strong>Incorrect (0 Marks)</strong> — Correct answer: <strong>${item.displayAnswer}</strong>. ${item.explanation}`;
+      }
+    });
+
+    // Grade Short Answer Questions (Keyword-based rubric out of 2 marks each)
+    saqs.forEach((item) => {
+      const inputEl = document.getElementById(`input-${item.id}`);
+      const userText = inputEl.value.trim().toLowerCase();
+      const fb = document.getElementById(`fb-${item.id}`);
+
+      let matchedGroups = 0;
+      item.keywords.forEach((group) => {
+        if (group.some((kw) => userText.includes(kw))) {
+          matchedGroups++;
+        }
+      });
+
+      if (matchedGroups === item.keywords.length && userText.split(/\s+/).length >= 3) {
+        totalScore += 2;
+        fb.className = "feedback correct";
+        fb.innerHTML = `<strong>Well Done! (+2 / 2 Marks)</strong><br><strong>Model Answer:</strong> ${item.sampleAnswer}`;
+      } else if (matchedGroups >= 1) {
+        totalScore += 1;
+        fb.className = "feedback partial";
+        fb.innerHTML = `<strong>Partially Correct (+1 / 2 Marks)</strong> — ${item.explanation}<br><strong>Model Answer:</strong> ${item.sampleAnswer}`;
+      } else {
+        fb.className = "feedback incorrect";
+        fb.innerHTML = `<strong>Needs Improvement (0 / 2 Marks)</strong> — ${item.explanation}<br><strong>Model Answer:</strong> ${item.sampleAnswer}`;
+      }
+    });
+
+    // Lock inputs
+    document.querySelectorAll("input, textarea").forEach((el) => (el.disabled = true));
+    document.getElementById("submit-btn").style.display = "none";
+    document.getElementById("validation-msg").style.display = "none";
+    document.getElementById("reset-btn").style.display = "inline-block";
+
+    // Display summary
+    const maxMarks = 21;
+    const pct = Math.round((totalScore / maxMarks) * 100);
+    const summaryBox = document.getElementById("result-summary");
+    document.getElementById("final-score").textContent = `${totalScore} / ${maxMarks} (${pct}%)`;
+
+    let grade = "";
+    let remark = "";
+    if (pct >= 90) {
+      grade = "Grade: A+ (Outstanding)";
+      remark = "Excellent mastery of Bones, Muscles, Posture, and Healthy Habits!";
+    } else if (pct >= 75) {
+      grade = "Grade: A (Great Job)";
+      remark = "Strong understanding! Review any highlighted feedback below.";
+    } else if (pct >= 50) {
+      grade = "Grade: B (Good Effort)";
+      remark = "You got the basics right. Check the explanations below to improve.";
+    } else {
+      grade = "Grade: C (Keep Practicing)";
+      remark = "Read the feedback and model answers carefully, then retake the quiz!";
+    }
+
+    document.getElementById("grade-text").textContent = grade;
+    document.getElementById("summary-remark").textContent = remark;
+    summaryBox.style.display = "block";
+    summaryBox.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function resetQuiz() {
+    isSubmitted = false;
+    document.getElementById("quiz-form").reset();
+    document.querySelectorAll("input, textarea").forEach((el) => (el.disabled = false));
+    document.querySelectorAll(".feedback").forEach((el) => {
+      el.className = "feedback";
+      el.innerHTML = "";
+    });
+    document.querySelectorAll(".q-card").forEach((el) => el.classList.remove("unanswered-highlight"));
+    document.getElementById("result-summary").style.display = "none";
+    document.getElementById("submit-btn").style.display = "inline-block";
+    document.getElementById("validation-msg").style.display = "block";
+    document.getElementById("reset-btn").style.display = "none";
+    updateAttemptStatus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  renderQuiz();
+  document.getElementById("quiz-form").addEventListener("input", updateAttemptStatus);
+  document.getElementById("quiz-form").addEventListener("change", updateAttemptStatus);
+  document.getElementById("quiz-form").addEventListener("submit", gradeQuiz);
+  document.getElementById("reset-btn").addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
+
